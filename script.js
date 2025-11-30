@@ -14,7 +14,7 @@ function getComputerChoice() {
   } else if (generatedNumber === 3) {
     computerChoice = "scissors";
   }
-  return `The computer chose: ${computerChoice}`;
+  return computerChoice;
 }
 
 // Prompt the user to input a choice and return it.
@@ -24,9 +24,71 @@ function getHumanChoice() {
     "Please enter your choice ('rock', 'paper', or 'scissors'): "
   );
   userChoice = userChoice.toLowerCase();
-  return `You chose: ${userChoice}`;
+  return userChoice;
 }
 
-console.log(getComputerChoice());
+// Initialize the score variables for the human and the computer.
 
-console.log(getHumanChoice());
+let humanScore = 0;
+let computerScore = 0;
+
+// Create a funcion to play a single round.
+//
+
+function playRound(humanChoice, computerChoice) {
+  let roundWinner;
+  if (humanChoice === "rock") {
+    if (computerChoice === "scissors") {
+      console.log("Human wins! Rock beats Scissors.");
+      roundWinner = "human";
+    } else if (computerChoice === "paper") {
+      console.log("Computer wins! Paper beats Rock.");
+      roundWinner = "computer";
+    } else if (computerChoice === "rock") {
+      console.log("It's a tie!");
+      roundWinner = "tie";
+    }
+  } else if (humanChoice === "paper") {
+    if (computerChoice === "scissors") {
+      console.log("Computer wins! Scissors beats Paper.");
+      roundWinner = "computer";
+    } else if (computerChoice === "rock") {
+      console.log("Human wins! Paper beats Rock.");
+      roundWinner = "human";
+    } else if (computerChoice === "paper") {
+      console.log("It's a tie!");
+      roundWinner = "tie";
+    }
+  } else if (humanChoice === "scissors") {
+    if (computerChoice === "rock") {
+      console.log("Computer wins! Rock beats Scissors.");
+      roundWinner = "computer";
+    } else if (computerChoice === "paper") {
+      console.log("Human wins! Scissors beats Paper.");
+      roundWinner = "human";
+    } else if (computerChoice === "scissors") {
+      console.log("It's a tie!");
+      roundWinner = "tie";
+    }
+  }
+
+  if (roundWinner === "human") {
+    humanScore += 1;
+  } else if (roundWinner === "computer") {
+    computerScore += 1;
+  } else if (roundWinner === "tie") {
+    humanScore = humanScore;
+    computerScore = computerScore;
+  }
+
+  console.log("Human: " + humanScore);
+  console.log("Computer: " + computerScore);
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+console.log(`You chose: ${humanSelection}`);
+console.log(`Computer chose: ${computerSelection}`);
+
+playRound(humanSelection, computerSelection);
