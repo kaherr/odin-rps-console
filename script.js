@@ -27,68 +27,116 @@ function getHumanChoice() {
   return userChoice;
 }
 
-// Initialize the score variables for the human and the computer.
+// Create a function to play five rounds.
 
-let humanScore = 0;
-let computerScore = 0;
+function playGame() {
+  // Initialize the score variables for the human and the computer.
+  let humanScore = 0;
+  let computerScore = 0;
 
-// Create a funcion to play a single round.
-//
+  // Create a funcion to play a single round.
 
-function playRound(humanChoice, computerChoice) {
-  let roundWinner;
-  if (humanChoice === "rock") {
-    if (computerChoice === "scissors") {
-      console.log("Human wins! Rock beats Scissors.");
-      roundWinner = "human";
-    } else if (computerChoice === "paper") {
-      console.log("Computer wins! Paper beats Rock.");
-      roundWinner = "computer";
-    } else if (computerChoice === "rock") {
-      console.log("It's a tie!");
-      roundWinner = "tie";
+  function playRound(humanChoice, computerChoice) {
+    let roundWinner;
+    if (humanChoice === "rock") {
+      if (computerChoice === "scissors") {
+        console.log("Human wins! Rock beats Scissors.");
+        roundWinner = "human";
+      } else if (computerChoice === "paper") {
+        console.log("Computer wins! Paper beats Rock.");
+        roundWinner = "computer";
+      } else if (computerChoice === "rock") {
+        console.log("It's a tie!");
+        roundWinner = "tie";
+      }
+    } else if (humanChoice === "paper") {
+      if (computerChoice === "scissors") {
+        console.log("Computer wins! Scissors beats Paper.");
+        roundWinner = "computer";
+      } else if (computerChoice === "rock") {
+        console.log("Human wins! Paper beats Rock.");
+        roundWinner = "human";
+      } else if (computerChoice === "paper") {
+        console.log("It's a tie!");
+        roundWinner = "tie";
+      }
+    } else if (humanChoice === "scissors") {
+      if (computerChoice === "rock") {
+        console.log("Computer wins! Rock beats Scissors.");
+        roundWinner = "computer";
+      } else if (computerChoice === "paper") {
+        console.log("Human wins! Scissors beats Paper.");
+        roundWinner = "human";
+      } else if (computerChoice === "scissors") {
+        console.log("It's a tie!");
+        roundWinner = "tie";
+      }
     }
-  } else if (humanChoice === "paper") {
-    if (computerChoice === "scissors") {
-      console.log("Computer wins! Scissors beats Paper.");
-      roundWinner = "computer";
-    } else if (computerChoice === "rock") {
-      console.log("Human wins! Paper beats Rock.");
-      roundWinner = "human";
-    } else if (computerChoice === "paper") {
-      console.log("It's a tie!");
-      roundWinner = "tie";
+
+    if (roundWinner === "human") {
+      humanScore += 1;
+    } else if (roundWinner === "computer") {
+      computerScore += 1;
+    } else if (roundWinner === "tie") {
+      humanScore = humanScore;
+      computerScore = computerScore;
     }
-  } else if (humanChoice === "scissors") {
-    if (computerChoice === "rock") {
-      console.log("Computer wins! Rock beats Scissors.");
-      roundWinner = "computer";
-    } else if (computerChoice === "paper") {
-      console.log("Human wins! Scissors beats Paper.");
-      roundWinner = "human";
-    } else if (computerChoice === "scissors") {
-      console.log("It's a tie!");
-      roundWinner = "tie";
-    }
+
+    console.log("Human: " + humanScore);
+    console.log("Computer: " + computerScore);
   }
 
-  if (roundWinner === "human") {
-    humanScore += 1;
-  } else if (roundWinner === "computer") {
-    computerScore += 1;
-  } else if (roundWinner === "tie") {
-    humanScore = humanScore;
-    computerScore = computerScore;
+  const humanSelectionRound1 = getHumanChoice();
+  const computerSelectionRound1 = getComputerChoice();
+  console.log("Round 1:");
+  console.log(`You chose: ${humanSelectionRound1}`);
+  console.log(`Computer chose: ${computerSelectionRound1}`);
+  const round1 = playRound(humanSelectionRound1, computerSelectionRound1);
+
+  const humanSelectionRound2 = getHumanChoice();
+  const computerSelectionRound2 = getComputerChoice();
+  console.log("Round 2:");
+  console.log(`You chose: ${humanSelectionRound2}`);
+  console.log(`Computer chose: ${computerSelectionRound2}`);
+  const round2 = playRound(humanSelectionRound2, computerSelectionRound2);
+
+  const humanSelectionRound3 = getHumanChoice();
+  const computerSelectionRound3 = getComputerChoice();
+  console.log("Round 3:");
+  console.log(`You chose: ${humanSelectionRound3}`);
+  console.log(`Computer chose: ${computerSelectionRound3}`);
+  const round3 = playRound(humanSelectionRound3, computerSelectionRound3);
+
+  const humanSelectionRound4 = getHumanChoice();
+  const computerSelectionRound4 = getComputerChoice();
+  console.log("Round 4:");
+  console.log(`You chose: ${humanSelectionRound4}`);
+  console.log(`Computer chose: ${computerSelectionRound4}`);
+  const round4 = playRound(humanSelectionRound4, computerSelectionRound4);
+
+  const humanSelectionRound5 = getHumanChoice();
+  const computerSelectionRound5 = getComputerChoice();
+  console.log("Round 5:");
+  console.log(`You chose: ${humanSelectionRound5}`);
+  console.log(`Computer chose: ${computerSelectionRound5}`);
+  const round5 = playRound(humanSelectionRound5, computerSelectionRound5);
+
+  let gameWinner;
+  if (humanScore > computerScore) {
+    gameWinner = "human";
+  } else if (computerScore > humanScore) {
+    gameWinner = "computer";
+  } else {
+    gameWinner = "neither";
   }
 
-  console.log("Human: " + humanScore);
-  console.log("Computer: " + computerScore);
+  return gameWinner;
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+const rpsGame = playGame();
 
-console.log(`You chose: ${humanSelection}`);
-console.log(`Computer chose: ${computerSelection}`);
-
-playRound(humanSelection, computerSelection);
+if (rpsGame === "Neither") {
+  console.log("It's a tie! Neither Player wins 😶️");
+} else {
+  console.log("The winner is: " + rpsGame.toUpperCase() + " 🎉️");
+}
