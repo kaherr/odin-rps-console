@@ -1,13 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
     <title>Rock Paper Scissors</title>
   </head>
   <body>
-    <h1>Rock, Paper and Scissors - Console</h1>
-
-    <script src="script.js"></script>
+    <!-- Main Container to hold the contents -->
+    <main class="container">
+      <h1>Rock Paper Scissors</h1>
+      <h2 class="rounds">Round : <span class="round-number"></span></h2>
+      <div class="score-container">
+        <h2 class="player-score">
+          Player Score : <span class="player-score-value"></span>
+        </h2>
+        <h2 class="bot-score">
+          Bot Score : <span class="bot-score-value"></span>
+        </h2>
+      </div>
+      <!-- Section container to hold the game interface -->
+      <div class="section-container">
+        <!-- Player section -->
+        <section class="section player">
+          <!-- Button container to hold the options -->
+          <div class="btn-container player-btn-container">
+            <button class="btn rock-btn">Rock</button>
+            <button class="btn paper-btn">Paper</button>
+            <button class="btn scissors-btn">Scissors</button>
+          </div>
+          <!-- Image container to display the image of the selected item -->
+          <div class="img-container player-img-container"></div>
+        </section>
+        <!-- Bot section -->
+        <section class="section bot">
+          <!-- Button container to hold the options; hidden to ensure alignement -->
+          <div class="btn-container bot-btn-container">
+            <button class="btn rock-btn">Rock</button>
+            <button class="btn paper-btn">Paper</button>
+            <button class="btn scissors-btn">Scissors</button>
+          </div>
+          <!-- Image container to display the image of the selected item -->
+          <div class="img-container bot-img-container"></div>
+        </section>
+      </div>
+      <div class="game-over-message">
+        <div class="game-over-text"></div>
+      </div>
+    </main>
   </body>
 </html>
